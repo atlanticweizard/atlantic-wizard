@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Payment Successful' if success else 'Payment Failed' }}{% endblock %}
+
+{% block content %}
+<section class="payment-result-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="payment-result-card text-center">
+                    {% if success %}
+                    <div class="result-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1 class="result-title">Payment Successful!</h1>
+                    <p class="result-message">Thank you for your purchase. Your order has been confirmed.</p>
+                    
+                    {% if order %}
+                    <div class="order-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Order ID</span>
+                            <span class="detail-value">{{ order.txnid }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Product</span>
+                            <span class="detail-value">{{ order.product.name }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Amount Paid</span>
+                            <span class="detail-value highlight">Rs. {{ "{:,.2f}".format(order.amount) }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value"><span class="badge bg-success">{{ order.status }}</span></span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <p class="confirmation-note">
+                        <i class="fas fa-envelope me-2"></i>
+                        A confirmation email has been sent to your registered email address.
+                    </p>
+                    {% else %}
+                    <div class="result-icon failure">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h1 class="result-title">Payment Failed</h1>
+                    <p class="result-message">{{ message or 'Unfortunately, your payment could not be processed. Please try again.' }}</p>
+                    
+                    {% if order %}
+                    <div class="order-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Transaction ID</span>
+                            <span class="detail-value">{{ order.txnid }}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value"><span class="badge bg-danger">{{ order.status }}</span></span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <p class="retry-note">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No amount has been deducted from your account. If any amount was deducted, it will be refunded within 5-7 business days.
+                    </p>
+                    {% endif %}
+                    
+                    <div class="result-actions">
+                        {% if success %}
+                        <a href="{{ url_for('products') }}" class="btn btn-luxury">
+                            <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('products') }}" class="btn btn-luxury">
+                            <i class="fas fa-redo me-2"></i>Try Again
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('landing') }}" class="btn btn-outline-luxury">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.payment-result-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+
+.payment-result-card {
+    background: linear-gradient(145deg, rgba(30, 30, 30, 0.9), rgba(20, 20, 20, 0.95));
+    border: 1px solid rgba(184, 154, 111, 0.3);
+    border-radius: 20px;
+    padding: 60px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.result-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+}
+
+.result-icon.success {
+    color: #28a745;
+    animation: pulse 2s infinite;
+}
+
+.result-icon.failure {
+    color: #dc3545;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #b89a6f;
+    margin-bottom: 15px;
+}
+
+.result-message {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.order-details {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+.detail-value {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.detail-value.highlight {
+    color: #b89a6f;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.confirmation-note,
+.retry-note {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(184, 154, 111, 0.1);
+    border-radius: 8px;
+}
+
+.result-actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-luxury {
+    background: linear-gradient(135deg, #b89a6f, #9a7b4f);
+    color: #0c0c0c;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury:hover {
+    background: linear-gradient(135deg, #d4af6f, #b89a6f);
+    color: #0c0c0c;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(184, 154, 111, 0.3);
+}
+
+.btn-outline-luxury {
+    background: transparent;
+    color: #b89a6f;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid #b89a6f;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-luxury:hover {
+    background: #b89a6f;
+    color: #0c0c0c;
+}
+
+.badge {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+</style>
+{% endblock %}

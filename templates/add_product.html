@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<section class="admin-form-section">
+    <div class="container">
+        <div class="admin-form-card">
+            <h1><i class="fas fa-plus-circle me-2"></i>Add New Product</h1>
+            <div class="gold-divider"></div>
+            
+            <form method="POST" class="mt-4" id="productForm">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Product Name" required>
+                    <label for="name">Product Name</label>
+                </div>
+                
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="description" name="description" placeholder="Description" style="height: 120px" required></textarea>
+                    <label for="description">Description</label>
+                </div>
+                
+                <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" placeholder="Price" required>
+                    <label for="price">Price (INR)</label>
+                </div>
+                
+                <div class="form-floating mb-2">
+                    <input type="url" class="form-control" id="image" name="image" placeholder="Product Image URL" required 
+                           pattern="https?://.+\.(jpg|jpeg|png|webp|gif)(\?.*)?$"
+                           title="Please enter a valid image URL ending in .jpg, .jpeg, .png, .webp, or .gif">
+                    <label for="image"><i class="fas fa-image me-2"></i>Product Image URL</label>
+                </div>
+                <p class="form-help-text">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Paste full image URL (Imgur, Cloudinary, etc.) - e.g., https://i.imgur.com/example.jpg
+                </p>
+                
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                    <button type="submit" class="btn btn-rose-solid flex-grow-1">
+                        <i class="fas fa-plus me-2"></i>Add Product
+                    </button>
+                    <a href="{{ url_for('admin_panel') }}" class="btn btn-outline-gold">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('productForm').addEventListener('submit', function(e) {
+    const imageUrl = document.getElementById('image').value.toLowerCase();
+    const validExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+    const hasValidExtension = validExtensions.some(ext => {
+        const url = imageUrl.split('?')[0];
+        return url.endsWith(ext);
+    });
+    
+    if (!imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+        e.preventDefault();
+        alert('Image URL must start with http:// or https://');
+        return false;
+    }
+    
+    if (!hasValidExtension) {
+        e.preventDefault();
+        alert('Image URL must end with .jpg, .jpeg, .png, .webp, or .gif');
+        return false;
+    }
+});
+</script>
+{% endblock %}

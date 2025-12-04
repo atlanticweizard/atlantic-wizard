@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<section class="checkout-section">
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="checkout-progress">
+            <div class="progress-step active">
+                <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <span class="step-label">Shipping</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <span class="step-label">Payment</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <div class="step-icon"><i class="fas fa-check"></i></div>
+                <span class="step-label">Confirmation</span>
+            </div>
+        </div>
+
+        <div class="checkout-container">
+            <!-- Main Form -->
+            <div class="checkout-form-wrapper">
+                <form method="POST" class="checkout-form" id="checkoutForm">
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-user me-2"></i>Contact Information</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="First Name" required>
+                                    <label for="firstName">First Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last Name" required>
+                                    <label for="lastName">Last Name</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Phone Number" required>
+                                    <label for="phone">Mobile Number</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="tel" class="form-control" id="altPhone" name="altPhone" placeholder="Alternate Phone (Optional)">
+                                    <label for="altPhone">Alternate Phone (Optional)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="form-info"><i class="fas fa-envelope me-1"></i>Order confirmation & tracking updates will be sent to your email and phone</p>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-home me-2"></i>Shipping Address</h4>
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="address1" name="address1" placeholder="House/Flat No., Building Name, Street" required>
+                            <label for="address1">House/Flat No., Building Name, Street</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="address2" name="address2" placeholder="Landmark, Area (Optional)">
+                            <label for="address2">Landmark, Area (Optional)</label>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="city" name="city" placeholder="City" required>
+                                    <label for="city">City</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-control form-select" id="state" name="state" required>
+                                        <option value="">Select State</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <label for="state">State</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="pincode" name="pincode" placeholder="PIN Code" pattern="[0-9]{6}" maxlength="6" required>
+                                    <label for="pincode">PIN Code</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-control form-select" id="country" name="country" required>
+                                        <option value="India" selected>India</option>
+                                    </select>
+                                    <label for="country">Country</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Address Type -->
+                        <div class="address-type-wrapper">
+                            <span class="address-type-label">Address Type:</span>
+                            <div class="address-type-options">
+                                <label class="address-type-option">
+                                    <input type="radio" name="addressType" value="home" checked>
+                                    <span><i class="fas fa-home"></i> Home</span>
+                                </label>
+                                <label class="address-type-option">
+                                    <input type="radio" name="addressType" value="office">
+                                    <span><i class="fas fa-briefcase"></i> Office</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Options -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-gift me-2"></i>Additional Options</h4>
+                        
+                        <div class="option-card">
+                            <label class="option-checkbox">
+                                <input type="checkbox" name="giftWrap" id="giftWrap">
+                                <span class="checkmark"></span>
+                                <div class="option-content">
+                                    <span class="option-title"><i class="fas fa-gift me-2"></i>Premium Gift Wrapping</span>
+                                    <span class="option-desc">Luxury packaging with ribbon & personalized note</span>
+                                </div>
+                                <span class="option-price">+ ₹199</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-floating">
+                            <textarea class="form-control" id="orderNotes" name="orderNotes" placeholder="Order Notes" style="height: 80px"></textarea>
+                            <label for="orderNotes">Order Notes (Special instructions, gift message, etc.)</label>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Info -->
+                    <div class="delivery-info">
+                        <div class="delivery-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="delivery-details">
+                            <span class="delivery-label">Estimated Delivery</span>
+                            <span class="delivery-date">5-7 Business Days</span>
+                        </div>
+                        <div class="delivery-badge">
+                            <i class="fas fa-gift me-1"></i>Free Shipping
+                        </div>
+                    </div>
+
+                    <!-- Hidden combined fields for backend -->
+                    <input type="hidden" name="name" id="combinedName">
+                    <input type="hidden" name="address" id="combinedAddress">
+
+                    <button type="submit" class="btn btn-checkout">
+                        <i class="fas fa-lock me-2"></i>Proceed to Payment
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    
+                    <p class="checkout-terms">
+                        By placing this order, you agree to our <a href="{{ url_for('terms') }}">Terms of Service</a> and <a href="{{ url_for('policy') }}">Privacy Policy</a>
+                    </p>
+                </form>
+            </div>
+            
+            <!-- Order Summary Sidebar -->
+            <div class="order-summary-sticky">
+                <div class="order-summary">
+                    <h4><i class="fas fa-shopping-bag me-2"></i>Order Summary</h4>
+                    
+                    <div class="summary-product">
+                        <img src="{{ product.image }}" 
+                             alt="{{ product.name }}" 
+                             class="summary-image"
+                             onerror="this.style.background='#141414'; this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';">
+                        <div class="summary-details">
+                            <h5 class="summary-product-name">{{ product.name }}</h5>
+                            <span class="summary-qty">Qty: 1</span>
+                            <span class="summary-item-price">₹{{ "{:,.0f}".format(product.price) }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-breakdown">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>₹{{ "{:,.0f}".format(product.price) }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span class="text-success">FREE</span>
+                        </div>
+                        <div class="summary-row" id="giftWrapRow" style="display: none;">
+                            <span>Gift Wrapping</span>
+                            <span>₹199</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (GST 18%)</span>
+                            <span>Included</span>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span class="summary-total-label">Total</span>
+                        <span class="summary-total-amount" id="totalAmount">₹{{ "{:,.0f}".format(product.price) }}</span>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <div class="promo-section">
+                        <div class="promo-input-wrapper">
+                            <input type="text" class="form-control promo-input" id="promoCode" placeholder="Promo Code">
+                            <button type="button" class="btn-apply-promo" onclick="applyPromo()">Apply</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Trust Badges -->
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Checkout</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-undo"></i>
+                            <span>7-Day Returns</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-award"></i>
+                            <span>Authentic</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Methods -->
+                    <div class="payment-methods">
+                        <span class="payment-label">Secure Payment Options</span>
+                        <div class="payment-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fas fa-university"></i>
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="secure-badge">
+                        <i class="fas fa-lock"></i>
+                        <span>256-bit SSL Encrypted</span>
+                    </div>
+                </div>
+                
+                <!-- Need Help -->
+                <div class="help-card">
+                    <h5><i class="fas fa-headset me-2"></i>Need Help?</h5>
+                    <p>Our customer support is available 24/7</p>
+                    <a href="mailto:support@atlanticwizard.com" class="help-link">
+                        <i class="fas fa-envelope me-2"></i>support@atlanticwizard.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Combine fields for backend compatibility
+document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+    const firstName = document.getElementById('firstName').value;
+    const lastName = document.getElementById('lastName').value;
+    document.getElementById('combinedName').value = firstName + ' ' + lastName;
+    
+    const address1 = document.getElementById('address1').value;
+    const address2 = document.getElementById('address2').value;
+    const city = document.getElementById('city').value;
+    const state = document.getElementById('state').value;
+    const pincode = document.getElementById('pincode').value;
+    const country = document.getElementById('country').value;
+    
+    let fullAddress = address1;
+    if (address2) fullAddress += ', ' + address2;
+    fullAddress += ', ' + city + ', ' + state + ' - ' + pincode + ', ' + country;
+    
+    document.getElementById('combinedAddress').value = fullAddress;
+});
+
+// Gift wrap toggle
+document.getElementById('giftWrap').addEventListener('change', function() {
+    const giftRow = document.getElementById('giftWrapRow');
+    const totalEl = document.getElementById('totalAmount');
+    const basePrice = {{ product.price }};
+    
+    if (this.checked) {
+        giftRow.style.display = 'flex';
+        totalEl.textContent = '₹' + (basePrice + 199).toLocaleString('en-IN');
+    } else {
+        giftRow.style.display = 'none';
+        totalEl.textContent = '₹' + basePrice.toLocaleString('en-IN');
+    }
+});
+
+// Promo code (placeholder)
+function applyPromo() {
+    const code = document.getElementById('promoCode').value.toUpperCase();
+    if (code === 'LUXURY10') {
+        alert('Promo code applied! 10% discount.');
+    } else if (code) {
+        alert('Invalid promo code');
+    }
+}
+
+// PIN code validation
+document.getElementById('pincode').addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+});
+</script>
+{% endblock %}

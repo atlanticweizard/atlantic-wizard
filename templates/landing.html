@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-bg-overlay"></div>
+    <div id="particles-container"></div>
+    <div class="container hero-content">
+        <h1 class="hero-title animate-fade-up">Atlantic Wizard</h1>
+        <p class="hero-subtitle animate-fade-up delay-1">Where Elegance Meets Excellence</p>
+        <a href="{{ url_for('products') }}" class="btn btn-rose btn-glow animate-fade-up delay-2">Explore Collection</a>
+    </div>
+</section>
+
+<script>
+function createParticles() {
+    const container = document.getElementById('particles-container');
+    const particleCount = 30;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+        particle.style.width = (2 + Math.random() * 4) + 'px';
+        particle.style.height = particle.style.width;
+        container.appendChild(particle);
+    }
+}
+document.addEventListener('DOMContentLoaded', createParticles);
+</script>
+
+<section class="about-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title">The Art of Distinction</h2>
+                <div class="rose-divider mx-auto"></div>
+                <p class="about-text">
+                    Welcome to Atlantic Wizard, where we curate the finest luxury menswear for the modern gentleman. 
+                    Our collection features meticulously crafted pieces from the world's most prestigious ateliers, 
+                    each garment embodying the perfect harmony of traditional craftsmanship and contemporary elegance.
+                </p>
+                <p class="about-text">
+                    From hand-stitched Italian leather to the softest Scottish cashmere, every piece in our collection 
+                    is selected to meet the exacting standards of those who appreciate the art of fine dressing.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-section">
+    <div class="container">
+        <h2 class="section-title text-center">Featured Collection</h2>
+        <div class="rose-divider mx-auto"></div>
+        <div class="row mt-5 g-4">
+            {% for product in products %}
+            <div class="col-lg-4 col-md-6">
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="{{ product.image }}" 
+                             alt="{{ product.name }}" 
+                             class="product-image"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;color:#b89a6f;font-family:Playfair Display,serif;font-size:1.2rem;text-align:center;padding:2rem;background:#141414;\'>{{ product.name }}</div>';">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <p class="product-price">₹{{ "{:,.0f}".format(product.price) }}</p>
+                        <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-outline-gold">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{{ url_for('products') }}" class="btn btn-rose-solid">View All Products</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
